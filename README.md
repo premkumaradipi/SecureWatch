@@ -34,58 +34,69 @@ Windows security logs contain useful authentication evidence, but individual eve
 
 ## 3. Technology stack
 
-Frontend: React, Vite, CSS, Recharts, Axios, Lucide, React Router.
+Frontend: React, Vite, Tailwind CSS, Recharts, Axios, Lucide, React Router.
 
 Backend: Python, FastAPI, Pydantic, SQLAlchemy, Pandas, ReportLab, Argon2.
 
 Database: SQLite locally; PostgreSQL or Supabase in production.
 
-Deployment: Render and Docker. GitHub Actions runs backend and frontend validation.
+Deployment: Render, Docker and GitHub Actions.
 
 ## 4. Architecture
-
-
-### Keep this section
-
-Replace the deleted block with:
-
-```markdown
-The following diagram illustrates the overall architecture of SecureWatch.
-
-![SecureWatch Architecture](docs/architecture.png)
-
-
-See [architecture.md](docs/architecture.md) and [implementation-plan.md](docs/implementation-plan.md).
-
-Additional documentation includes [sample run transcripts and detection outputs](docs/sample-run-transcripts.md) and the generated [architecture diagram](.github/modernize/assessment/engines/facts/architecture-diagram.md).
+<p align="center">
+  <img src="docs/architecture.png"
+       alt="SecureWatch System Architecture"
+       width="100%">
+</p>
 
 ## 5. Folder structure
 
+
+The project follows a modular architecture that separates backend services, frontend components, documentation, and deployment configuration.
+
 ```text
-backend/
-  app/
-    main.py
-    config.py
-    database.py
-    models/
-    schemas/
-    routers/
-    services/
-    utils/
-    tests/
-  migrations/
-  requirements.txt
-  Dockerfile
-  .env.example
-frontend/
-  src/
-  package.json
-  vite.config.js
-  Dockerfile
-docs/
-docker-compose.yml
-README.md
+SecureWatch/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── tests/
+│   │
+│   ├── migrations/
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── Dockerfile
+│
+├── docs/
+│
+├── docker-compose.yml
+└── README.md
 ```
+
+### Directory Overview
+
+- **backend/** – Contains the Python backend application and supporting services.
+- **app/** – Organizes application configuration, database connectivity, models, schemas, routers, services, utilities, and tests.
+- **migrations/** – Manages database schema changes.
+- **frontend/** – Contains the frontend application built with Vite.
+- **src/** – Holds frontend source code.
+- **docs/** – Stores project documentation and architecture diagrams.
+- **docker-compose.yml** – Defines the services used for containerized deployment.
+- **Dockerfile** – Defines the build configuration for backend and frontend containers.
+- **README.md** – Provides project information, setup instructions, and documentation.
 
 ## 6. Database design
 
@@ -110,7 +121,6 @@ An import has many security events. One incident belongs to one alert in this im
 | Repeated Failed Login | 5 failures from one IP in 5 minutes | High |
 | Account-Based Detection | 5 failures for one username in 5 minutes | Medium |
 | Suspicious Login Sequence | Successful login after failures in 30 minutes | High |
-| Critical Login After Failure Burst | A successful login follows at least twice the configured failure threshold for the same account and IP within the failure window | Critical |
 | Unknown Source IP | Source IP absent from trusted list | Medium |
 
 Private and loopback addresses are not automatically considered malicious. Missing IP data is handled by account and event-specific rules. These rules generate investigation indicators, not confirmed attack claims.
@@ -128,17 +138,17 @@ Backend:
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+..\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
-uvicorn app.main:app --reload --env-file .env --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Frontend:
 
 ```powershell
 cd frontend
-npm ci
+npm install
 npm run dev
 ```
 
@@ -152,12 +162,11 @@ The first registered account is assigned the `admin` role. Later accounts are `a
 2. Open Log Upload.
 3. Upload [sample_windows_security_logs.csv](backend/sample_windows_security_logs.csv).
 4. Open Alerts Center to inspect repeated failures and suspicious sequences.
-5. To see the Critical Alerts counter increase, upload [sample_windows_security_logs_critical.csv](backend/sample_windows_security_logs_critical.csv).
-6. Create an incident from an alert.
-7. Add notes and change its status.
-8. Download CSV or PDF reports.
+5. Create an incident from an alert.
+6. Add notes and change its status.
+7. Download CSV or PDF reports.
 
-The original sample contains synthetic failed and successful logins plus missing-IP examples. The separate critical sample generates one Critical alert under default detection thresholds. Labeled synthetic scenarios in CSV and JSON formats are in [backend/test_traces](backend/test_traces/README.md).
+The original sample contains ten failed administrator logins from `192.0.2.44`, followed by a success, normal successful logins and failures with missing IP data. Labeled, smaller synthetic scenarios in CSV and JSON formats are in [backend/test_traces](backend/test_traces/README.md).
 
 ## 10. API overview
 
@@ -196,15 +205,14 @@ Backend:
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m pytest -q
+..\.venv\Scripts\python.exe -m pytest -q
 ```
 
 Frontend:
 
 ```powershell
 cd frontend
-npm ci
-npm test -- --run
+npm test
 npm run build
 ```
 
@@ -233,12 +241,12 @@ Backend: `http://localhost:8000`
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Set `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS` and `ACCESS_TOKEN_MINUTES`. The blueprint disables the localhost development-origin regex; set `CORS_ORIGINS` to the exact deployed frontend origin.
+- Set `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS` and `ACCESS_TOKEN_MINUTES`.
 - Health check: `/health`
 
 ### Render frontend
 
-- Build command: `npm ci && npm run build`
+- Build command: `npm install && npm run build`
 - Publish directory: `dist`
 - Set `VITE_API_URL` to the Render backend HTTPS URL.
 
