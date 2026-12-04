@@ -1,0 +1,15 @@
+scenario_name,event_id,timestamp,username,source_ip,event_details
+normal_successful_login,4624,2026-12-05T08:30:00,alex.analyst,10.20.0.15,Successful interactive logon
+normal_successful_login,4624,2026-12-05T08:45:00,alex.analyst,10.20.0.15,Successful workstation unlock
+isolated_failed_login,4625,2026-12-05T10:00:00,pat.guest,192.0.2.10,Incorrect password entered once
+repeated_failed_login,4625,2026-12-05T09:00:00,demo.admin,192.0.2.44,Failed password attempt 1 of 5
+repeated_failed_login,4625,2026-12-05T09:01:00,demo.admin,192.0.2.44,Failed password attempt 2 of 5
+repeated_failed_login,4625,2026-12-05T09:02:00,demo.admin,192.0.2.44,Failed password attempt 3 of 5
+repeated_failed_login,4625,2026-12-05T09:03:00,demo.admin,192.0.2.44,Failed password attempt 4 of 5
+repeated_failed_login,4625,2026-12-05T09:04:00,demo.admin,192.0.2.44,Failed password attempt 5 of 5
+suspicious_success_after_failures,4624,2026-12-05T09:08:00,demo.admin,192.0.2.44,Successful logon after repeated failures
+missing_ip_account_failures,4625,2026-12-05T11:00:00,ip.unavailable,,"Failed logon with no source IP in event"
+missing_ip_account_failures,4625,2026-12-05T11:01:00,ip.unavailable,,"Failed logon with no source IP in event"
+missing_ip_account_failures,4625,2026-12-05T11:02:00,ip.unavailable,,"Failed logon with no source IP in event"
+missing_ip_account_failures,4625,2026-12-05T11:03:00,ip.unavailable,,"Failed logon with no source IP in event"
+missing_ip_account_failures,4625,2026-12-05T11:04:00,ip.unavailable,,"Failed logon with no source IP in event"

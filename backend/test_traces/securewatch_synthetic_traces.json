@@ -1,0 +1,117 @@
+{
+  "dataset_label": "SYNTHETIC TEST DATA - NOT REAL WINDOWS TELEMETRY",
+  "events": [
+    {
+      "scenario_name": "normal_successful_login",
+      "event_id": 4624,
+      "timestamp": "2026-12-05T08:30:00",
+      "username": "alex.analyst",
+      "source_ip": "10.20.0.15",
+      "event_details": "Successful interactive logon"
+    },
+    {
+      "scenario_name": "normal_successful_login",
+      "event_id": 4624,
+      "timestamp": "2026-12-05T08:45:00",
+      "username": "alex.analyst",
+      "source_ip": "10.20.0.15",
+      "event_details": "Successful workstation unlock"
+    },
+    {
+      "scenario_name": "isolated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T10:00:00",
+      "username": "pat.guest",
+      "source_ip": "192.0.2.10",
+      "event_details": "Incorrect password entered once"
+    },
+    {
+      "scenario_name": "repeated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T09:00:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Failed password attempt 1 of 5"
+    },
+    {
+      "scenario_name": "repeated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T09:01:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Failed password attempt 2 of 5"
+    },
+    {
+      "scenario_name": "repeated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T09:02:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Failed password attempt 3 of 5"
+    },
+    {
+      "scenario_name": "repeated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T09:03:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Failed password attempt 4 of 5"
+    },
+    {
+      "scenario_name": "repeated_failed_login",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T09:04:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Failed password attempt 5 of 5"
+    },
+    {
+      "scenario_name": "suspicious_success_after_failures",
+      "event_id": 4624,
+      "timestamp": "2026-12-05T09:08:00",
+      "username": "demo.admin",
+      "source_ip": "192.0.2.44",
+      "event_details": "Successful logon after repeated failures"
+    },
+    {
+      "scenario_name": "missing_ip_account_failures",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T11:00:00",
+      "username": "ip.unavailable",
+      "source_ip": null,
+      "event_details": "Failed logon with no source IP in event"
+    },
+    {
+      "scenario_name": "missing_ip_account_failures",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T11:01:00",
+      "username": "ip.unavailable",
+      "source_ip": null,
+      "event_details": "Failed logon with no source IP in event"
+    },
+    {
+      "scenario_name": "missing_ip_account_failures",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T11:02:00",
+      "username": "ip.unavailable",
+      "source_ip": null,
+      "event_details": "Failed logon with no source IP in event"
+    },
+    {
+      "scenario_name": "missing_ip_account_failures",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T11:03:00",
+      "username": "ip.unavailable",
+      "source_ip": null,
+      "event_details": "Failed logon with no source IP in event"
+    },
+    {
+      "scenario_name": "missing_ip_account_failures",
+      "event_id": 4625,
+      "timestamp": "2026-12-05T11:04:00",
+      "username": "ip.unavailable",
+      "source_ip": null,
+      "event_details": "Failed logon with no source IP in event"
+    }
+  ]
+}

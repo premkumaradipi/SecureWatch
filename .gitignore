@@ -1,0 +1,21 @@
+# Python environments and generated files
+**/.venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+
+# Local environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local databases and generated reports
+*.db
+*.db-*
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
