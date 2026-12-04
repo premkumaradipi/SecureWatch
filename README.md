@@ -44,18 +44,16 @@ Deployment: Render and Docker. GitHub Actions runs backend and frontend validati
 
 ## 4. Architecture
 
-```mermaid
-flowchart LR
-    Browser[React SOC UI] -->|JWT HTTPS| API[FastAPI]
-    API --> Auth[Authentication]
-    API --> Parser[CSV/JSON Parser]
-    API --> Detector[Rule Engine]
-    API --> Reports[Report Generator]
-    Auth --> DB[(PostgreSQL/Supabase)]
-    Parser --> DB
-    Detector --> DB
-    Reports --> DB
-```
+
+### Keep this section
+
+Replace the deleted block with:
+
+```markdown
+The following diagram illustrates the overall architecture of SecureWatch.
+
+![SecureWatch Architecture](docs/architecture.png)
+
 
 See [architecture.md](docs/architecture.md) and [implementation-plan.md](docs/implementation-plan.md).
 
